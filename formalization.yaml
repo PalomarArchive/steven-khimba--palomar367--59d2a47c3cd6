@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 367(i): powerful parts of consecutive integers"
+  description: >-
+    A Lean 4 proof of the upper-bound part of Erdős Problem 367. For each
+    fixed positive block length k, the product of the powerful parts of
+    n, n+1, ..., n+k-1 is at most n^(2+e(n)) for a real-valued function
+    e tending to zero. The proof uses the proved abc theorem through a
+    complete proof of Erdős Problem 935(i).
+  authors:
+    - "Steven Kearney"
+  responsible_maintainers:
+    - "Steven Kearney <steven@khimba.ai>"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 367"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+      - name: "Thomas Bloom"
+        role: "editor of the Erdős Problems database"
+    id: "https://www.erdosproblems.com/367"
+    type: "web post"
+    relationship: "formalizes"
+    note: >-
+      Source of part (i). The Lean target was separately checked by
+      definitional equality against Formal Conjectures commit
+      9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+    author_endorsement: "not-contacted"
+
+  - title: "Finite sets of binary forms"
+    authors:
+      - "Paulo Ribenboim"
+    type: "article"
+    location: "Publ. Math. Debrecen 68 (2006), Lemma 4.2"
+    relationship: "adapts"
+    note: >-
+      Literature source for the fixed-shift radical estimate in the
+      Granville-Langevin argument underlying the Erdős 935(i) input.
+    author_endorsement: "not-contacted"
+
+  - title: "The abc conjecture - December 11, 2026"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026"
+    type: "article and formal proof"
+    location: "Theorem D and the Lean constant-form abc theorem"
+    relationship: "adapts"
+    note: >-
+      The project includes and imports the pinned Lean proof of abc through
+      its complete proof of Erdős 935(i). OpenAI describes the mathematical
+      manuscripts as outputs of an unnamed internal model.
+    license: "Apache-2.0 (Lean sources)"
+    author_endorsement: "not-contacted"
+
+  - title: "Left to Solve reduction for Erdős Problem 367(i)"
+    contributors:
+      - name: "Oceanswave"
+        role: "Lean proof contributor"
+    id: "https://github.com/lefttosolve2/open-math-agents/tree/e123e2b36501ac044cc3c7a538c70b62c26bad82"
+    type: "formal proof development"
+    relationship: "adapts"
+    note: >-
+      Source of the natural-power reduction and the asymptotic bridge used
+      to construct the exponent tending to zero.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+  - title: "A Lean proof of Erdős Problem 935, part (ii)"
+    authors:
+      - "Daniel Veljjanoski"
+    id: "https://github.com/veljjanoski/formal-conjectures-proofs/tree/03e17cd05ef4d72abf00c889294efcfe9feb0d5f"
+    type: "formal proof development"
+    relationship: "adapts"
+    note: >-
+      Source of the powerful-product lemmas adapted by the transfer proof.
+    license: "MIT"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/367.lean"
+    relationship: "adapts"
+    note: "Pinned source of the submitted target type and powerful-part definition."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    relationship: "builds-on"
+    note: "Pinned source of the proved abc theorem used by the solution."
+  - id: "https://github.com/scottdhughes/erdos367"
+    relationship: "other"
+    note: "Earlier formalization of the upper bound conditional on a radical estimate."
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A25"
+    - "11D75"
+
+status:
+  scope: >-
+    Part (i) of Erdős Problem 367, the upper bound for products of powerful
+    parts across every fixed positive-length block. The theorem is an
+    unconditional consequence of the included, pinned proof of abc.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos367.erdos_367.parts.i"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "OpenAI Codex (model version not recorded)"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex worked in local Lean projects with pinned Mathlib and OpenAI
+        proof sources. Lake builds, statement-comparison checks, source-hash
+        checks, and axiom audits were used during development.
+      prompting_notes: >-
+        Steven Kearney directed the choice of problem, proof integration,
+        verification, and release. Codex developed the transfer from the
+        proved Erdős 935 estimate and integrated the credited asymptotic
+        bridge through an interactive agent workflow. Complete prompt
+        transcripts are not included in the repository.
+      cost:
+        hardware: "API-backed model use and a local Apple Silicon Mac"
+  notes: >-
+    The available development record does not establish a reliable wall-time
+    or monetary-cost total, so neither is reported.
+
+fidelity:
+  divergences: >-
+    The target type matches the pinned Formal Conjectures declaration by
+    definitional equality in a separate comparison. The proof packages the
+    known connection with Erdős 935(i), an integer-power reduction, and an
+    explicit logarithmic exponent. It does not preserve the source exposition
+    or intermediate lemmas line by line.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The original Lean 4.34.1 build checked the final declaration, and its
+    axiom audit reported only propext, Classical.choice, and Quot.sound. The
+    Palomar process independently rebuilds and compares the submitted port.
+
+alignment:
+  namespace: "Erdos367.erdos_367.parts"
+  statements:
+    - source: "Erdős 367(i): the product of powerful parts is at most n^(2+o(1))"
+      lean: "Erdos367.erdos_367.parts.i"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Steven Kearney used OpenAI Codex to develop and check this formalization.
+  OpenAI's pinned abc development supplies the theorem used through Erdős
+  935(i). Oceanswave supplied the credited asymptotic reduction and bridge.
+  Daniel Veljjanoski supplied the adapted powerful-product lemmas. Formal
+  Conjectures, Left to Solve, Mathlib, Lean, and all cited source authors and
+  contributors retain their respective credits.

@@ -1,0 +1,22 @@
+Erdős Problem 367(i) · Standalone Lean formalisation
+Steven Kearney <steven@khimba.ai>, 2026. Developed with OpenAI Codex.
+
+The proof uses the complete Erdős 935(i) development prepared by Steven
+Kearney with OpenAI Codex. The abc implementation under OAI is reproduced
+under Apache-2.0 from OpenAI's math repository at commit
+0a7d702ba75db81ba09de7600adeefcd637588c1.
+
+The final asymptotic bridge and its reduction were contributed to Left to
+Solve by Oceanswave and are adapted under Apache-2.0 from commit
+e123e2b36501ac044cc3c7a538c70b62c26bad82.
+
+The powerful-divisor lemmas used by Transfer367 adapt Daniel Veljjanoski's
+MIT-licensed proof at commit 03e17cd05ef4d72abf00c889294efcfe9feb0d5f.
+The MIT licence text is included as Pell-LICENSE.
+
+Definitions and target types are adapted from Formal Conjectures,
+Copyright 2025-2026 The Formal Conjectures Authors, Apache-2.0, at commit
+9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+
+The compatibility changes under OAI are inherited from the verified Palomar
+port. In particular, Arith/Place/Value.lean uses WithZero.log_exp explicitly.
